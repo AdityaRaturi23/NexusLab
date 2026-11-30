@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphical Research Collaboration MVP</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <div id="login-view">
+        <div class="login-box">
+            
+            <div class="tri-color-bar">
+                <span></span><span></span><span></span>
+            </div>
+
+            
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="margin-bottom: 16px;">
+                <rect x="6" y="6" width="20" height="20" rx="4" fill="#2563EB"/>
+                <rect x="30" y="6" width="20" height="20" rx="4" fill="#EA580C"/>
+                <rect x="18" y="30" width="20" height="20" rx="4" fill="#FACC15"/>
+            </svg>
+
+            <h1>NexusLab</h1>
+            <p>Sign in or sign up with your university Google account to access your research workspace.</p>
+
+            
+            <button class="google-btn" onclick="handleLogin()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M21.8 12.2C21.8 11.5 21.7 10.8 21.6 10.2H12V14H17.5C17.3 15.2 16.5 16.3 15.4 17V19.5H18.7C20.6 17.7 21.8 15.2 21.8 12.2Z" fill="#2563EB"/>
+                    <path d="M12 22C14.7 22 17 21.1 18.7 19.5L15.4 17C14.5 17.6 13.4 18 12 18C9.3 18 7.1 16.2 6.3 13.8H2.9V16.4C4.6 19.8 8.1 22 12 22Z" fill="#EA580C"/>
+                    <path d="M6.3 13.8C6.1 13.2 6 12.6 6 12C6 11.4 6.1 10.8 6.3 10.2V7.6H2.9C2.2 9 1.8 10.4 1.8 12C1.8 13.6 2.2 15 2.9 16.4L6.3 13.8Z" fill="#FACC15"/>
+                    <path d="M12 6C13.5 6 14.8 6.5 15.9 7.5L18.8 4.6C17 2.9 14.7 2 12 2C8.1 2 4.6 4.2 2.9 7.6L6.3 10.2C7.1 7.8 9.3 6 12 6Z" fill="#2563EB"/>
+                </svg>
+                Continue with Google
+            </button>
+        </div>
+    </div>
+
+    
+    <div id="app-wrapper" class="hidden">
+        
+        
+        <header class="navbar">
+            
+            <div class="nav-logo" onclick="switchView('landing-view')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="2" width="9" height="9" rx="2" fill="white"/>
+                    <rect x="13" y="2" width="9" height="9" rx="2" fill="white"/>
+                    <rect x="7" y="13" width="10" height="9" rx="2" fill="white"/>
+                </svg>
+                NexusLab
+            </div>
+
+            
+            <nav class="nav-links">
+                <button class="nav-link" onclick="switchView('projects-view')">My Projects</button>
+                <button class="nav-link" onclick="switchView('literature-view')">Literature Records</button>
+                <button class="nav-link" onclick="switchView('host-view')">Host a Project</button>
+            </nav>
+
+            
+            <div class="profile-icon" title="Logged in as ID-001" onclick="switchView('landing-view')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 20C4 16.6863 7.58172 14 12 14C16.4183 14 20 16.6863 20 20"/>
+                </svg>
+            </div>
+        </header>
+
+        
+        <main class="workspace">
+
+            
+            <div id="landing-view" class="view">
+                <div class="landing-hero">
+                    <h1>Structured Research.<br>Zero Clutter.</h1>
+                    <p>Select a module below or use the navigation bar to manage active lab cohorts, log experimental timelines, and archive literature records.</p>
+
+                    
+                    <div class="isometric-grid">
+
+                        
+                        <div class="iso-card card-blue" onclick="switchView('projects-view')">
+                            <span class="iso-tag">FIG 0.1 — WORKSPACES</span>
+                            <div class="iso-svg-wrap">
+                                
+                                <svg width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                    <polygon points="60,12 108,34 60,56 12,34" fill="rgba(255,255,255,0.12)"/>
+                                    <polyline points="12,50 60,72 108,50"/>
+                                    <polyline points="12,66 60,88 108,66"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>My Projects</h3>
+                                <p>Inspect cohorts, experiment catalogues, vertical timelines, and tasks.</p>
+                            </div>
+                        </div>
+
+                        
+                        <div class="iso-card card-orange" onclick="switchView('literature-view')">
+                            <span class="iso-tag">FIG 0.2 — REPOSITORY</span>
+                            <div class="iso-svg-wrap">
+                                
+                                <svg width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                    <polygon points="60,14 98,34 98,72 60,90 22,72 22,34" fill="rgba(255,255,255,0.12)"/>
+                                    <polyline points="22,34 60,52 98,34"/>
+                                    <line x1="60" y1="52" x2="60" y2="90"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Literature Records</h3>
+                                <p>Browse peer-reviewed citations and upload new research papers.</p>
+                            </div>
+                        </div>
+
+                        
+                        <div class="iso-card card-yellow" onclick="switchView('host-view')">
+                            <span class="iso-tag">FIG 0.3 — COLLABORATION</span>
+                            <div class="iso-svg-wrap">
+                                
+                                <svg width="120" height="100" viewBox="0 0 120 100" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                    <rect x="22" y="58" width="16" height="26" fill="rgba(255,255,255,0.1)"/>
+                                    <rect x="44" y="44" width="16" height="40" fill="rgba(255,255,255,0.1)"/>
+                                    <rect x="66" y="30" width="16" height="54" fill="rgba(255,255,255,0.1)"/>
+                                    <rect x="88" y="16" width="16" height="68" fill="rgba(255,255,255,0.15)"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Host a Project</h3>
+                                <p>Initialize a new research team and invite peers by User ID.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="projects-view" class="view hidden">
+                <div class="view-header">
+                    <h2>My Projects</h2>
+                    <button class="btn" onclick="switchView('host-view')">+ Host New Project</button>
+                </div>
+
+                <div class="projects-grid" id="projectsGridContainer">
+                    
+                    
+                    <div class="project-card card-blue" onclick="openProjectDetail('Subsurface Seismic Array', 'Lead: ID-001 (You)')">
+                        <div>
+                            <div class="project-meta">COHORT ALPHA • ACTIVE</div>
+                            <h3>Subsurface Seismic Array</h3>
+                            <p>Mapping P-wave telemetry data across coastal fault lines.</p>
+                        </div>
+                        <svg width="100%" height="24" viewBox="0 0 200 24" fill="none" stroke="#FFFFFF" stroke-width="2" style="margin-top: 20px;">
+                            <polyline points="0,12 40,12 55,4 70,20 85,8 100,16 115,12 200,12"/>
+                        </svg>
+                    </div>
+
+                    
+                    <div class="project-card card-orange" onclick="openProjectDetail('Neural Graph Synthesis', 'Lead: ID-042 (Gandla)')">
+                        <div>
+                            <div class="project-meta">COHORT BETA • ACTIVE</div>
+                            <h3>Neural Graph Synthesis</h3>
+                            <p>Benchmarking sparse attention topologies on academic datasets.</p>
+                        </div>
+                        <svg width="100%" height="24" viewBox="0 0 200 24" fill="none" stroke="#FFFFFF" stroke-width="2" style="margin-top: 20px;">
+                            <circle cx="20" cy="12" r="5"/><line x1="25" y1="12" x2="95" y2="12"/>
+                            <circle cx="100" cy="12" r="5"/><line x1="105" y1="12" x2="175" y2="12"/>
+                            <circle cx="180" cy="12" r="5"/>
+                        </svg>
+                    </div>
+
+                    
+                    <div class="project-card card-yellow" onclick="openProjectDetail('Micro-Grid Load Balancer', 'Lead: ID-088 (Keshav)')">
+                        <div>
+                            <div class="project-meta">COHORT GAMMA • REVIEW</div>
+                            <h3>Micro-Grid Load Balancer</h3>
+                            <p>Simulating solar storage distribution for campus laboratories.</p>
+                        </div>
+                        <svg width="100%" height="24" viewBox="0 0 200 24" fill="none" stroke="#FFFFFF" stroke-width="2" style="margin-top: 20px;">
+                            <line x1="0" y1="18" x2="200" y2="18" stroke-dasharray="6 6"/>
+                            <rect x="20" y="6" width="24" height="12" fill="#FFFFFF"/>
+                            <rect x="85" y="3" width="24" height="15" fill="#FFFFFF"/>
+                            <rect x="150" y="8" width="24" height="10" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+
+            
+            <div id="project-detail-view" class="view hidden">
+                <div class="view-header">
+                    <div>
+                        <h2 id="selectedProjectTitle">Subsurface Seismic Array</h2>
+                        <span id="selectedProjectLead" style="color: #9CA3AF; font-size: 0.9rem;">Lead: ID-001 (You)</span>
+                    </div>
+                    <button class="nav-link" onclick="switchView('projects-view')">← Back to Projects</button>
+                </div>
+                
+                <div class="project-detail-layout">
+                    
+                    <div class="left-col">
+
+                        
+                        <div class="detail-section">
+                            <h3>Team Members</h3>
+                            <div class="team-grid">
+                                <div class="member-card">
+                                    <div class="member-avatar card-blue">01</div>
+                                    <div>
+                                        <div style="font-weight: 600;">ID-001 (You)</div>
+                                        <div style="font-size: 0.8rem; color: #9CA3AF;">Project Lead</div>
+                                    </div>
+                                </div>
+                                <div class="member-card">
+                                    <div class="member-avatar card-orange">42</div>
+                                    <div>
+                                        <div style="font-weight: 600;">ID-042 (Gandla)</div>
+                                        <div style="font-size: 0.8rem; color: #9CA3AF;">Data Analyst</div>
+                                    </div>
+                                </div>
+                                <div class="member-card">
+                                    <div class="member-avatar card-yellow">88</div>
+                                    <div>
+                                        <div style="font-weight: 600;">ID-088 (Keshav)</div>
+                                        <div style="font-size: 0.8rem; color: #9CA3AF;">Systems Eng</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="detail-section">
+                            <h3>Experimental Catalogue</h3>
+                            
+                            
+                            <div class="exp-grid" id="expCatalogueGrid">
+                                <div class="exp-card card-blue">
+                                    <span style="font-size: 0.75rem; font-weight: 700;">EXP-01 • OCT 12</span>
+                                    <h4>Baseline Sensor Calibration</h4>
+                                    <p style="font-size: 0.88rem;">Verified zero-drift voltage across array nodes A1 to A6.</p>
+                                </div>
+                                <div class="exp-card card-orange">
+                                    <span style="font-size: 0.75rem; font-weight: 700;">EXP-02 • NOV 04</span>
+                                    <h4>50Hz Bandpass Filtering</h4>
+                                    <p style="font-size: 0.88rem;">Isolated deep harmonic tremors from surface traffic noise.</p>
+                                </div>
+                            </div>
+
+                            
+                            <div style="border-top: 1px solid #262626; padding-top: 16px;">
+                                <h4 style="font-size: 1rem; margin-bottom: 10px;">Log New Experiment Record</h4>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px;">
+                                    <input type="text" id="expTitleInput" placeholder="Experiment Title (e.g. EXP-03 Thermal Test)" style="margin-bottom: 0;">
+                                    <input type="text" id="expNoteInput" placeholder="Key Observation / Result" style="margin-bottom: 0;">
+                                    <button class="btn btn-orange" onclick="addExperimentRecord()">Log Record</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="detail-section">
+                            <h3>Task Recorder (To-Do List)</h3>
+                            <p style="font-size: 0.88rem; color: #9CA3AF; margin-bottom: 14px;">Schedule upcoming tasks with their designated completion dates.</p>
+
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 170px auto; gap: 10px;">
+                                <input type="text" id="newTaskInput" placeholder="Enter task to be done..." style="margin-bottom: 0;">
+                                <input type="date" id="newTaskDate" style="margin-bottom: 0;">
+                                <button class="btn btn-yellow" onclick="addTask()">Add Task</button>
+                            </div>
+
+                            
+                            <ul class="todo-list" id="todoList">
+                                <li class="todo-item">
+                                    <div class="todo-left">
+                                        <input type="checkbox" class="todo-checkbox">
+                                        <span>Run diagnostic sweep on coastal node 3</span>
+                                    </div>
+                                    <span class="todo-date-badge">2026-11-20</span>
+                                </li>
+                                <li class="todo-item">
+                                    <div class="todo-left">
+                                        <input type="checkbox" class="todo-checkbox">
+                                        <span>Compile CSV dataset for literature review</span>
+                                    </div>
+                                    <span class="todo-date-badge">2026-11-24</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    
+                    <aside class="timeline-container">
+                        <h3>Project Timeline</h3>
+                        <p style="font-size: 0.85rem; color: #9CA3AF;">Updated automatically as experiments are logged.</p>
+
+                        <div class="timeline" id="projectTimeline">
+                            
+                            
+                            <div class="timeline-item tl-blue">
+                                <div style="font-size: 0.78rem; color: #2563EB; font-weight: 700;">OCT 12 • EXP-01</div>
+                                <h4 style="font-size: 1.05rem; margin: 4px 0;">Baseline Sensor Calibration</h4>
+                                <p style="font-size: 0.84rem; color: #9CA3AF;">Verified zero-drift voltage across array nodes A1 to A6.</p>
+                            </div>
+
+                            
+                            <div class="timeline-item tl-orange">
+                                <div style="font-size: 0.78rem; color: #EA580C; font-weight: 700;">NOV 04 • EXP-02</div>
+                                <h4 style="font-size: 1.05rem; margin: 4px 0;">50Hz Bandpass Filtering</h4>
+                                <p style="font-size: 0.84rem; color: #9CA3AF;">Isolated deep harmonic tremors from surface traffic noise.</p>
+                            </div>
+
+                            
+                            <div class="timeline-item tl-yellow">
+                                <div style="font-size: 0.78rem; color: #FACC15; font-weight: 700;">NOV 15 • MILESTONE</div>
+                                <h4 style="font-size: 1.05rem; margin: 4px 0;">Phase 2 Array Sync Ready</h4>
+                                <p style="font-size: 0.84rem; color: #9CA3AF;">Telemetry pipeline connected to repository.</p>
+                            </div>
+
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            
+            <div id="literature-view" class="view hidden">
+                <div class="view-header">
+                    <h2>Literature Records</h2>
+                    <span style="color: #9CA3AF; font-size: 0.9rem;">Peer-Reviewed Archive</span>
+                </div>
+
+                
+                <div class="form-container">
+                    <div class="tri-color-bar">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <h3 style="margin-bottom: 6px;">Upload Research Paper</h3>
+                    <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 18px;">Add a published paper or preprint to the shared team literature records.</p>
+                    
+                    <form onsubmit="return false;" style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; align-items: start;">
+                        <input type="text" id="paperTitleInput" placeholder="Paper Title" style="margin-bottom: 0;" required>
+                        <input type="text" id="paperAuthorInput" placeholder="Author(s) & Year" style="margin-bottom: 0;" required>
+                        <input type="text" id="paperDoiInput" placeholder="Journal / DOI Link" style="margin-bottom: 0;">
+                        <button class="btn" onclick="uploadPaper()">Upload Paper</button>
+                    </form>
+                </div>
+
+                
+                <div class="literature-grid" id="literatureGrid">
+                    
+                    
+                    <div class="paper-card card-blue">
+                        <div>
+                            <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">IEEE SENSORS • 2025</span>
+                            <h4>Subsurface Fault Telemetry Modeling</h4>
+                            <p style="font-size: 0.9rem; opacity: 0.9;">Dr. A. Verma, K. Sharma</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2);">
+                            <span style="font-size: 0.8rem; font-weight: 600;">DOI: 10.1109/JSEN.2025</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 3V16M12 16L7 11M12 16L17 11M4 20H20"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    
+                    <div class="paper-card card-orange">
+                        <div>
+                            <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">ACM CHI • 2024</span>
+                            <h4>Minimalist Visual Topologies in Scientific UI</h4>
+                            <p style="font-size: 0.9rem; opacity: 0.9;">S. Lindqvist, M. Chen</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2);">
+                            <span style="font-size: 0.8rem; font-weight: 600;">DOI: 10.1145/3613904</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 3V16M12 16L7 11M12 16L17 11M4 20H20"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    
+                    <div class="paper-card card-yellow">
+                        <div>
+                            <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">NATURE COMPUT. • 2025</span>
+                            <h4>Distributed Graph Attention for Lab Networks</h4>
+                            <p style="font-size: 0.9rem; opacity: 0.85;">R. Gandla, T. Keshav</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.2);">
+                            <span style="font-size: 0.8rem; font-weight: 600;">DOI: 10.1038/s43588</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 3V16M12 16L7 11M12 16L17 11M4 20H20"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            
+            <div id="host-view" class="view hidden">
+                <div class="view-header">
+                    <h2>Host a Project</h2>
+                    <span style="color: #9CA3AF; font-size: 0.9rem;">Team Initialization</span>
+                </div>
+                
+                <div class="form-container" style="max-width: 640px; margin: 0 auto;">
+                    <div class="tri-color-bar">
+                        <span></span><span></span><span></span>
+                    </div>
+
+                    <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Create Research Collaboration Team</h3>
+                    <p style="margin-bottom: 22px; font-size: 0.9rem; color: #9CA3AF;">Define your research scope and enter collaborator User IDs to add the project to your workspace.</p>
+                    
+                    <form onsubmit="return false;">
+                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px;">Project Title</label>
+                        <input type="text" id="hostProjectTitle" placeholder="e.g., Quantum Optical Telemetry" required>
+
+                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px;">Research Abstract & Objective</label>
+                        <textarea id="hostProjectDesc" rows="3" placeholder="Brief summary of experimental goals..." required></textarea>
+                        
+                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px;">Collaborator User IDs (Comma Separated)</label>
+                        <input type="text" id="hostProjectIds" placeholder="e.g., ID-042, ID-088, ID-109" required>
+                        
+                        <div style="display: flex; gap: 12px; margin-top: 10px;">
+                            <button class="btn" style="flex: 1;" onclick="createHostedProject()">Initialize & Host Project</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
